@@ -1,0 +1,23 @@
+{
+  "format": "ducter-plugins/1",
+  "plugins": [
+    {
+      "id": "lody",
+      "path": "plugins/lody",
+      "version": "0.1.0",
+      "commit": "fde4ac448b90b78f7035761e169dfb70abccd7df",
+      "hash": "d84cd549529d5cd903698343923039659bf8703785fe918a4d919f61a961f15e",
+      "app": "Lody",
+      "icon": "icon.png"
+    },
+    {
+      "id": "t3code",
+      "path": "plugins/t3code",
+      "version": "0.1.0",
+      "commit": "fde4ac448b90b78f7035761e169dfb70abccd7df",
+      "hash": "d0806cad6c9535293750ab6c6306ca1f5b2b29da432a50a5ca55f4e068095206",
+      "app": "T3 Code",
+      "icon": "icon.png"
+    }
+  ]
+}
