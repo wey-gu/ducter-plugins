@@ -12,7 +12,7 @@ const fs = require("node:fs");
 
 const statePath = process.env.DUCTER_FAKE_LODY_STATE;
 const read = () => JSON.parse(fs.readFileSync(statePath, "utf8"));
-// Output is gathered and written once, and the process exits only after it drained: a large
+// Output is gathered and written once, and the process exits only after it drained:
 // a large history cut short by process.exit() arrives truncated through a pipe on a slow machine.
 const buf = [];
 const out = (s) => buf.push(`${s}\n`);
