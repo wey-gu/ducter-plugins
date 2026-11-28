@@ -1,0 +1,14 @@
+{
+  "format": "ducter-plugin/2",
+  "id": "midnight",
+  "kind": "theme",
+  "version": "0.1.0",
+  "name": { "en": "Midnight", "zh": "午夜" },
+  "summary": { "en": "A calm, cool, dark-first look.", "zh": "一套安静、偏冷的深色外观。" },
+  "author": { "name": "Ducter" },
+  "license": "Apache-2.0",
+  "repo": "https://github.com/wey-gu/ducter-plugins",
+  "ducter": "^0.1",
+  "theme": { "file": "theme.json" },
+  "permissions": {}
+}

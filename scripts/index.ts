@@ -64,6 +64,7 @@ function contentHash(dir: string): string {
 interface Manifest {
   id?: unknown;
   version?: unknown;
+  kind?: unknown;
   app?: { name?: unknown; icon?: unknown };
   ducter?: unknown;
 }
@@ -74,7 +75,8 @@ const plugins: {
   version: string;
   commit: string;
   hash: string;
-  app: string;
+  app?: string;
+  kind?: "theme";
   icon?: string;
 }[] = [];
 
@@ -84,10 +86,17 @@ for (const name of readdirSync(join(root, "plugins"), { withFileTypes: true })) 
   const raw = JSON.parse(readFileSync(join(dir, "ducter-plugin.json"), "utf8")) as Manifest;
   const id = typeof raw.id === "string" ? raw.id.trim() : "";
   const version = typeof raw.version === "string" ? raw.version.trim() : "";
+  const kind = typeof raw.kind === "string" ? raw.kind.trim() : "";
+  if (!id || id !== name.name) throw new Error(`plugins/${name.name}/ducter-plugin.json: id must be ${name.name}`);
+  if (!version) throw new Error(`plugins/${id}: version is required`);
+  if (kind === "theme") {
+    // D-PENDING: a theme has no app; its name comes from its token file.
+    plugins.push({ id, path: `plugins/${id}`, version, commit: commit(`plugins/${id}`), hash: contentHash(dir), kind: "theme" });
+    continue;
+  }
   const app = typeof raw.app?.name === "string" ? raw.app.name.trim() : "";
   const icon = typeof raw.app?.icon === "string" ? raw.app.icon.trim() : "";
-  if (!id || id !== name.name) throw new Error(`plugins/${name.name}/ducter-plugin.json: id must be ${name.name}`);
-  if (!version || !app) throw new Error(`plugins/${id}: version and app.name are required`);
+  if (!app) throw new Error(`plugins/${id}: app.name is required for an importer`);
   plugins.push({ id, path: `plugins/${id}`, version, commit: commit(`plugins/${id}`), hash: contentHash(dir), app, ...(icon ? { icon } : {}) });
 }
 
