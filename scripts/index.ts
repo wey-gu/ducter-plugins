@@ -22,10 +22,15 @@ const args = process.argv.slice(2);
 const check = args.includes("--check");
 const commitAt = args.indexOf("--commit");
 
-function commit(): string {
+function commit(pluginPath?: string): string {
   if (commitAt >= 0 && args[commitAt + 1]) return args[commitAt + 1]!;
   if (process.env.DUCTER_PLUGINS_COMMIT) return process.env.DUCTER_PLUGINS_COMMIT;
   try {
+    // The commit that last changed this plugin's bytes — not HEAD once index.json is committed
+    // in its own commit. That is the commit an install checks out.
+    const args = pluginPath ? ["log", "-1", "--format=%H", "--", pluginPath] : ["rev-parse", "HEAD"];
+    const out = execFileSync("git", ["-C", root, ...args], { encoding: "utf8" }).trim();
+    if (out) return out;
     return execFileSync("git", ["-C", root, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   } catch {
     // Before the first commit there is no pin; the lead's real repository always has one.
@@ -83,7 +88,7 @@ for (const name of readdirSync(join(root, "plugins"), { withFileTypes: true })) 
   const icon = typeof raw.app?.icon === "string" ? raw.app.icon.trim() : "";
   if (!id || id !== name.name) throw new Error(`plugins/${name.name}/ducter-plugin.json: id must be ${name.name}`);
   if (!version || !app) throw new Error(`plugins/${id}: version and app.name are required`);
-  plugins.push({ id, path: `plugins/${id}`, version, commit: commit(), hash: contentHash(dir), app, ...(icon ? { icon } : {}) });
+  plugins.push({ id, path: `plugins/${id}`, version, commit: commit(`plugins/${id}`), hash: contentHash(dir), app, ...(icon ? { icon } : {}) });
 }
 
 plugins.sort((a, b) => a.id.localeCompare(b.id));
@@ -101,8 +106,8 @@ if (check) {
     console.error("index.json is out of date: run `bun scripts/index.ts` and commit it");
     process.exit(1);
   }
-  console.log(`index.json is current (${plugins.length} plugins, commit ${commit()})`);
+  console.log(`index.json is current (${plugins.length} plugins)`);
 } else {
   writeFileSync(file, text);
-  console.log(`wrote index.json (${plugins.length} plugins, commit ${commit()})`);
+  console.log(`wrote index.json (${plugins.length} plugins)`);
 }
