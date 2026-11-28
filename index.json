@@ -11,6 +11,14 @@
       "icon": "icon.png"
     },
     {
+      "id": "midnight",
+      "path": "plugins/midnight",
+      "version": "0.1.0",
+      "commit": "babf12ec59fc408f2ce6c31196713a9d450f7d0b",
+      "hash": "b822502be848d09905319750d9b28122fa0f077ed65628920a225939ec832ea2",
+      "kind": "theme"
+    },
+    {
       "id": "t3code",
       "path": "plugins/t3code",
       "version": "0.1.0",
