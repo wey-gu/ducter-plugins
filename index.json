@@ -5,8 +5,8 @@
       "id": "lody",
       "path": "plugins/lody",
       "version": "0.1.0",
-      "commit": "c3d079256cec32164c537cef19bd322aaa31f7d2",
-      "hash": "4ff8fb2d3e99714cfdb91bfcc462ca23f894ece6cab6c51911731cb9190c5bf3",
+      "commit": "e92a6d857c85901e9e7d17f89239caa29c2b39ad",
+      "hash": "1993e19e6ba7150da369a4270cec35dea165ec87a33991eb7139e58db3e8f891",
       "app": "Lody",
       "icon": "icon.png"
     },
