@@ -1,0 +1,16 @@
+{
+  "format": "ducter-plugin/1",
+  "id": "t3code",
+  "kind": "importer",
+  "version": "0.1.0",
+  "name": { "en": "T3 Code", "zh": "T3 Code" },
+  "app": { "name": "T3 Code", "icon": "icon.png" },
+  "author": { "name": "the Ducter authors", "url": "https://github.com/wey-gu/ducter-plugins" },
+  "emits": "ducter-import/1",
+  "run": ["bun", "main.ts"],
+  "reads": ["~/.t3/userdata/**"],
+  "starts": [],
+  "uses": [],
+  "detect": ["~/.t3/userdata/statev2.sqlite", "~/.t3/userdata/state.sqlite"],
+  "ducter": "^0.1"
+}

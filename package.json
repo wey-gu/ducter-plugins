@@ -1,0 +1,12 @@
+{
+  "name": "ducter-plugins",
+  "private": true,
+  "type": "module",
+  "description": "Ducter's plugin repository: readers that bring another app's past conversations into Ducter, read only.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "index": "bun scripts/index.ts",
+    "index:check": "bun scripts/index.ts --check",
+    "test": "bun test"
+  }
+}

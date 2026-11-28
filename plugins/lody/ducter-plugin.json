@@ -1,0 +1,25 @@
+{
+  "format": "ducter-plugin/1",
+  "id": "lody",
+  "kind": "importer",
+  "version": "0.1.0",
+  "name": { "en": "Lody", "zh": "Lody" },
+  "app": { "name": "Lody", "icon": "icon.png" },
+  "author": { "name": "the Ducter authors", "url": "https://github.com/wey-gu/ducter-plugins" },
+  "emits": "ducter-import/1",
+  "run": ["bun", "main.ts"],
+  "reads": ["~/.lody/**", "~/.lody-oss/**"],
+  "starts": [],
+  "uses": [
+    {
+      "command": "lody",
+      "online": true,
+      "why": {
+        "en": "It reads your conversations with the lody command already signed in on this computer, and goes online.",
+        "zh": "它会用你电脑上已经登录的 lody 命令读你的对话，会联网。"
+      }
+    }
+  ],
+  "detect": ["~/.lody", "~/.lody-oss"],
+  "ducter": "^0.1"
+}
