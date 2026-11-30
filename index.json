@@ -19,6 +19,14 @@
       "kind": "theme"
     },
     {
+      "id": "sage",
+      "path": "plugins/sage",
+      "version": "0.1.0",
+      "commit": "d1114687b4d0439a1327573dba09e2081e6e80d6",
+      "hash": "fc889ebc5cc9a3d689d52f52c250397285c23da0c77d7833830d9db1976a38ce",
+      "kind": "theme"
+    },
+    {
       "id": "t3code",
       "path": "plugins/t3code",
       "version": "0.1.0",

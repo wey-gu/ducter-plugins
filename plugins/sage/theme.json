@@ -1,0 +1,47 @@
+{
+  "format": "ducter-theme/1",
+  "name": { "en": "Sage", "zh": "鼠尾草" },
+  "tokens": {
+    "light": {
+      "bg": "#F2F4EC",
+      "surface": "#FBFCF8",
+      "surfaceRaised": "#F7F9F1",
+      "ink": "#1E2619",
+      "inkMuted": "#58634C",
+      "accent": "#94A76E",
+      "onAccent": "#1E2619",
+      "line": "#DCE2CF",
+      "userBubble": "#B4C294",
+      "onUserBubble": "#1E2619",
+      "partnerBubble": "#FBFCF8",
+      "onPartnerBubble": "#1E2619",
+      "decide": { "dot": "#9C7FB8", "surface": "#ECE3F3", "ink": "#4A3260" },
+      "progress": { "dot": "#6E8FC4", "surface": "#E1E9F5", "ink": "#24406B" },
+      "wait": { "dot": "#D9A93F", "surface": "#F6EDD3", "ink": "#634A0C" },
+      "ok": { "dot": "#5E9C5A", "surface": "#DDEEDA", "ink": "#24502A" },
+      "fail": { "dot": "#CF6670", "surface": "#F7E0E1", "ink": "#7A2630" }
+    },
+    "dark": {
+      "bg": "#121610",
+      "surface": "#1A1F17",
+      "surfaceRaised": "#21271D",
+      "ink": "#E9EEDF",
+      "inkMuted": "#A3AD94",
+      "accent": "#B4C294",
+      "onAccent": "#151A11",
+      "line": "#2E3628",
+      "userBubble": "#B4C294",
+      "onUserBubble": "#151A11",
+      "partnerBubble": "#21271D",
+      "onPartnerBubble": "#E9EEDF",
+      "decide": { "dot": "#C3A6DE", "surface": "#2A2135", "ink": "#E2D2F1" },
+      "progress": { "dot": "#8FAEDF", "surface": "#18243A", "ink": "#C6D7F2" },
+      "wait": { "dot": "#E8C15C", "surface": "#32290F", "ink": "#F2DC9C" },
+      "ok": { "dot": "#86C47F", "surface": "#17301A", "ink": "#BCE6B6" },
+      "fail": { "dot": "#E58690", "surface": "#36181D", "ink": "#F4B9BF" }
+    }
+  },
+  "motion": { "personality": "calm", "press": 70, "enter": 220 },
+  "depth": "press",
+  "density": "comfortable"
+}
