@@ -1,0 +1,14 @@
+{
+  "format": "ducter-plugin/2",
+  "id": "sage",
+  "kind": "theme",
+  "version": "0.1.0",
+  "name": { "en": "Sage", "zh": "鼠尾草" },
+  "summary": { "en": "A soft, calm sage-green look.", "zh": "一套柔和、安静的鼠尾草绿外观。" },
+  "author": { "name": "Ducter" },
+  "license": "Apache-2.0",
+  "repo": "https://github.com/wey-gu/ducter-plugins",
+  "ducter": "^0.1",
+  "theme": { "file": "theme.json" },
+  "permissions": {}
+}
